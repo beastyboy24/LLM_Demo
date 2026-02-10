@@ -143,14 +143,21 @@
 
 
 import os
+from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
 # =========================
 # CONFIG
 # =========================
+load_dotenv()
 
-API_KEY = "AIzaSyAFwNNZ3OtjaAgPW40vEBY809UTVByOWd0"   # <-- put your key here
+API_KEY = os.getenv("GOOGLE_API_KEY")
+
+if not API_KEY:
+    raise ValueError("GOOGLE_API_KEY not found in .env file")
+
+  # <-- put your key here
 MODEL_NAME = "gemini-2.5-flash"   # Pro model = better structured output
 
 client = genai.Client(api_key=API_KEY)
